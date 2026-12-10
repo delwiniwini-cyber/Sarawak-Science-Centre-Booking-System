@@ -1,0 +1,19 @@
+# Professional edition verification
+
+- Original 21 tests plus six new tests: 27 passed using Xvfb, including both original live Tkinter GUI tests. See TEST_RESULTS.txt.
+- Tested successful QR/online banking payment, free admission, rejection of unpaid and failed payments, idempotent pass issuance, PDF/PNG export, read-only HTTP pass lookup, duplicate rejection, future/expired pass rejection, and exact source lines for all R1–R10 sections.
+- Decoded exported PNG QR and rendered PDF QR; PNG decoded URL matched the generated non-loopback LAN URL. Fetched the actual verification page via HTTP at that LAN address.
+- Visually inspected the desktop admission pass and OOP Tour, and rendered sample PDF. Opened every tour selection at 1150×760, 1366×768, 1024×600, 850×650 and 780×540; checked content canvas sizing. Checked Back navigation from My Bookings to admission pass. These are not exhaustive visual overlap checks for every original page.
+- Limitations: physical phone camera and actual user Wi-Fi/firewall not tested. Native desktop app with separate mobile verification server; no browser conversion, persistence, authentication changes or real payments. Original prices/schedules remain educational sample data; group pass only, and admission can be recorded on booked date only. Navigation returns to previous screen, not unsaved form values.
+
+## V2 startup repair
+The notebook launches the same Python interpreter in the project directory, captures child stderr/stdout, verifies a window-ready marker after Tk initialization, and brings the window forward briefly. Tested: 28/28 unit/integration tests under Xvfb, actual subprocess startup and duplicate prevention, headless failure traceback. Windows/physical laptop testing is not performed. Prior report applies to previous ticket/GUI functionality.
+
+## V3 startup repair
+The earlier launcher terminated a still-running process if a readiness file was not produced within 25 seconds. This version never automatically kills a slow child, removes synchronous root.update and root.update_idletasks calls from startup, schedules readiness reporting in the normal event loop, avoids repeated identical label resize configuration, and exposes startup progress via a notebook status cell. A direct blocking notebook launch bypasses the subprocess and marker. Verified 29/29 tests with Xvfb, actual subprocess window initialization after an immediate wait timeout, duplicate prevention, and headless traceback reporting. No changes to booking, payment, ticket or mobile admission logic. The exact Windows startup cause remains unknown because its log was not provided; actual Windows hardware testing was not performed.
+
+## V4 direct startup
+The notebook defaults to runpy execution of main.py on the notebook thread, not the background launcher. A Tk window opens before loading GUI modules, and startup exceptions are rendered in the window and printed. The original launcher remains for backwards compatibility. The actual first cell was executed in a Linux graphical environment with an automated window inspection and closure. All 30 tests passed. Windows and the original startup log are unavailable, so the exact cause of the user’s failure is not confirmed.
+
+## V5 staff visitor register
+Added StaffService and password-gated Staff / Visitor Records and Admission Desk pages. Records derive from the original in-memory BookingSession and AdmissionService, including registrations without bookings. The full PDF export is independent of search/filter selection. Verified 33/33 automated tests under Linux Xvfb, including the actual first notebook cell, failed/correct password, logout, search, booking/admission status, PDF generation and GUI PDF button. Visually inspected a generated landscape A4 sample. Staff authentication is a local shared classroom password; no production account system or persistent database has been added. Windows and physical phone remain unverified.

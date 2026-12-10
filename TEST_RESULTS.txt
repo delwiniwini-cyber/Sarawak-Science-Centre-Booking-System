@@ -1,0 +1,3 @@
+V4 verification: 30 automated tests passed under Linux Xvfb, including native Tkinter GUI tests and execution of the first notebook launch cell with automatic inspection/closure. Complete homepage mapped with 16 navigation controls. Windows hardware and the user's Anaconda installation were not tested.
+
+V5: 33 automated tests passed under Linux Xvfb, including 3 new staff tests. Sample PDF visually inspected.

@@ -1,0 +1,4 @@
+Pillow>=9.1
+qrcode>=7.4
+
+reportlab>=3.6
